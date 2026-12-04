@@ -9,7 +9,6 @@ Dùng các lớp đã chọn cho cả hai vòng trên những clip phải nộp.
 
 | Lớp | Kiểu | Thuộc tính bắt buộc | Vì sao chọn (theo clip của nhóm) |
 |---|---|---|---|
-<<<<<<< HEAD
 | traffic_light | box (track) | `color`* ∈ {red, yellow, green, off, unknown} · `light_type` ∈ {vehicle, pedestrian, countdown} | Phần tử chính ở 3/9 clip (158, 349, 092); 2 clip là ban đêm nên màu đèn dễ lệch, cần đo kappa/flicker |
 | traffic_sign | box (track) | `sign_group` ∈ {prohibitory, warning, mandatory, information, supplementary} (nhóm QCVN 41) · `readable` ∈ {yes, no} | Phần tử chính ở 4/9 clip (083, 243, 349, 092), lớp phổ biến nhất |
 | road_curb | polyline (track) | `side` ∈ {left, right} | Phần tử chính ở 3/9 clip (152, 224, 226); kiểm độ lệch polyline |
