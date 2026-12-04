@@ -1,0 +1,10 @@
+{
+  "decision": "RELEASE_FOR_HUMAN_REVIEW",
+  "note": "Precision/Recall vs Human GT is UNVERIFIED until human review completes on CVAT.",
+  "xml_valid_count": 7,
+  "v1_total_shapes": 87,
+  "v2_total_shapes": 2049,
+  "v1_fragmented_tracks": 87,
+  "v2_fragmented_tracks": 0,
+  "v2_qcv22_flicker": 1
+}

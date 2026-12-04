@@ -1,0 +1,203 @@
+{
+  "v1": {
+    "clip_086": {
+      "tracks": 9,
+      "shapes": 9,
+      "by_class": {
+        "traffic_light": 4,
+        "traffic_sign": 5
+      },
+      "frag_tracks_lt3": 9,
+      "qcv": {
+        "QCV-21": 6,
+        "QCV-24": 9
+      }
+    },
+    "clip_083": {
+      "tracks": 15,
+      "shapes": 15,
+      "by_class": {
+        "traffic_sign": 11,
+        "traffic_light": 4
+      },
+      "frag_tracks_lt3": 15,
+      "qcv": {
+        "QCV-24": 15
+      }
+    },
+    "clip_152": {
+      "tracks": 6,
+      "shapes": 6,
+      "by_class": {
+        "traffic_sign": 6
+      },
+      "frag_tracks_lt3": 6,
+      "qcv": {
+        "QCV-21": 12,
+        "QCV-24": 6
+      }
+    },
+    "clip_158": {
+      "tracks": 36,
+      "shapes": 36,
+      "by_class": {
+        "traffic_sign": 24,
+        "traffic_light": 11,
+        "crosswalk": 1
+      },
+      "frag_tracks_lt3": 36,
+      "qcv": {
+        "QCV-21": 7,
+        "QCV-24": 36
+      }
+    },
+    "clip_224": {
+      "tracks": 5,
+      "shapes": 5,
+      "by_class": {
+        "traffic_sign": 5
+      },
+      "frag_tracks_lt3": 5,
+      "qcv": {
+        "QCV-21": 2,
+        "QCV-24": 5
+      }
+    },
+    "clip_226": {
+      "tracks": 14,
+      "shapes": 14,
+      "by_class": {
+        "traffic_sign": 2,
+        "traffic_light": 12
+      },
+      "frag_tracks_lt3": 14,
+      "qcv": {
+        "QCV-21": 2,
+        "QCV-24": 18
+      }
+    },
+    "clip_349": {
+      "tracks": 2,
+      "shapes": 2,
+      "by_class": {
+        "traffic_sign": 2
+      },
+      "frag_tracks_lt3": 2,
+      "qcv": {
+        "QCV-24": 2
+      }
+    }
+  },
+  "v2": {
+    "clip_086": {
+      "tracks": 43,
+      "shapes": 287,
+      "by_class": {
+        "traffic_sign": 194,
+        "traffic_light": 24,
+        "lane": 52,
+        "road_curb": 17
+      },
+      "frag_tracks_lt3": 0,
+      "qcv": {
+        "QCV-21": 12,
+        "QCV-23": 3,
+        "QCV-24": 4
+      }
+    },
+    "clip_083": {
+      "tracks": 40,
+      "shapes": 309,
+      "by_class": {
+        "traffic_sign": 166,
+        "traffic_light": 68,
+        "lane": 9,
+        "road_curb": 66
+      },
+      "frag_tracks_lt3": 0,
+      "qcv": {
+        "QCV-21": 3,
+        "QCV-23": 14,
+        "QCV-24": 5
+      }
+    },
+    "clip_152": {
+      "tracks": 34,
+      "shapes": 280,
+      "by_class": {
+        "traffic_sign": 213,
+        "traffic_light": 28,
+        "road_curb": 39
+      },
+      "frag_tracks_lt3": 0,
+      "qcv": {
+        "QCV-21": 4,
+        "QCV-23": 4,
+        "QCV-24": 7
+      }
+    },
+    "clip_158": {
+      "tracks": 40,
+      "shapes": 377,
+      "by_class": {
+        "traffic_sign": 181,
+        "traffic_light": 65,
+        "lane": 53,
+        "road_curb": 78
+      },
+      "frag_tracks_lt3": 0,
+      "qcv": {
+        "QCV-21": 8,
+        "QCV-23": 8,
+        "QCV-24": 8
+      }
+    },
+    "clip_224": {
+      "tracks": 13,
+      "shapes": 162,
+      "by_class": {
+        "traffic_sign": 61,
+        "traffic_light": 14,
+        "lane": 25,
+        "road_curb": 62
+      },
+      "frag_tracks_lt3": 0,
+      "qcv": {
+        "QCV-23": 2,
+        "QCV-24": 2
+      }
+    },
+    "clip_226": {
+      "tracks": 21,
+      "shapes": 211,
+      "by_class": {
+        "traffic_sign": 79,
+        "traffic_light": 23,
+        "lane": 46,
+        "road_curb": 63
+      },
+      "frag_tracks_lt3": 0,
+      "qcv": {
+        "QCV-21": 3,
+        "QCV-23": 24,
+        "QCV-24": 1
+      }
+    },
+    "clip_349": {
+      "tracks": 27,
+      "shapes": 423,
+      "by_class": {
+        "traffic_sign": 183,
+        "traffic_light": 225,
+        "road_curb": 15
+      },
+      "frag_tracks_lt3": 0,
+      "qcv": {
+        "QCV-21": 2,
+        "QCV-22": 1,
+        "QCV-23": 2,
+        "QCV-24": 3
+      }
+    }
+  }
+}

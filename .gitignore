@@ -6,8 +6,10 @@ data/*
 *.avi
 *.mkv
 
-# Kết quả chạy thử
+# Kết quả chạy thử & workspace tạm
 out/
+workspace/
+mobileclip2_b.ts
 
 # Python
 __pycache__/
