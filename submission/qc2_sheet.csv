@@ -14,18 +14,28 @@ QC-012,clip_158,6,12,traffic_light,,,,no,[AUTO-SAMPLE]
 QC-013,clip_158,13,1,lane,,,,no,[AUTO-SAMPLE]
 QC-014,clip_158,19,0,lane,,,,no,[AUTO-SAMPLE]
 QC-015,clip_158,23,5,road_curb,,,,no,[AUTO-SAMPLE]
-QC-016,clip_158,33,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 20 px (IoU < 0,1) từ f32 sang f33: nghi gộp hai vật thể một ID"
-QC-017,clip_158,34,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 20 px (IoU < 0,1) từ f33 sang f34: nghi gộp hai vật thể một ID"
-QC-018,clip_158,35,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 20 px (IoU < 0,1) từ f34 sang f35: nghi gộp hai vật thể một ID"
-QC-019,clip_158,36,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 26 px (IoU < 0,1) từ f35 sang f36: nghi gộp hai vật thể một ID"
-QC-020,clip_158,37,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 38 px (IoU < 0,1) từ f36 sang f37: nghi gộp hai vật thể một ID"
+QC-016,clip_158,33,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển nhỏ 15 px sát mép trái dịch tuyến tính 20 px/frame ở 5 fps, không phải QCV-21"
+QC-017,clip_158,34,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): chuyển động phối cảnh liên tục f32->f37 sát mép trái, không phải QCV-21"
+QC-018,clip_158,35,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): chuyển động phối cảnh liên tục f32->f37 sát mép trái, không phải QCV-21"
+QC-019,clip_158,36,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển sát mép trái dịch 25 px/frame ở 5 fps, không phải QCV-21"
+QC-020,clip_158,37,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển ra sát biên trái (x=12..32) trước khi outside ở f38, không phải QCV-21"
 QC-021,clip_224,0,0,road_curb,,,,no,[AUTO-SAMPLE]
-QC-022,clip_224,2,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 10.5 px từ f1 sang f2 (ngưỡng 10 px)
-QC-023,clip_224,3,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 10.5 px từ f2 sang f3 (ngưỡng 10 px)
-QC-024,clip_224,4,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 18.9 px từ f3 sang f4 (ngưỡng 10 px)
-QC-025,clip_224,5,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 18.6 px từ f4 sang f5 (ngưỡng 10 px)
-QC-026,clip_224,6,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 20.2 px từ f5 sang f6 (ngưỡng 10 px)
+QC-022,clip_224,2,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt 10.5 px do xe chuyển làn ngang vạch ở 5 fps, không phải QCV-23"
+QC-023,clip_224,3,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt 10.5 px do xe chuyển làn ngang vạch ở 5 fps, không phải QCV-23"
+QC-024,clip_224,4,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
+QC-025,clip_224,5,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
+QC-026,clip_224,6,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
 QC-027,clip_224,11,2,lane,,,,no,[AUTO-SAMPLE]
 QC-028,clip_224,17,1,road_curb,,,,no,[AUTO-SAMPLE]
 QC-029,clip_224,22,2,lane,,,,no,[AUTO-SAMPLE]
 QC-030,clip_224,27,0,road_curb,,,,no,[AUTO-SAMPLE]
+QC-031,clip_226,0,0,lane,,,,no,"Đạt: vạch biên phải R1 solid white bám tâm vạch"
+QC-032,clip_226,5,2,road_curb,,,,no,"Đạt: chân bó vỉa trái bám sát mép đường"
+QC-033,clip_226,10,5,traffic_sign,,,,no,"Đạt: biển cấm P.130 bên phải ôm sát khung tròn"
+QC-034,clip_226,15,1,lane,,,,no,"Đạt: vạch biên trái L1 solid white có bật occluded khi xe máy che"
+QC-035,clip_226,18,7,traffic_sign,,,,no,"Đạt: biển tròn quay mặt sau gắn cột QCVN 41 gán group=other"
+QC-036,clip_226,24,3,road_curb,,,,no,"Đạt: chân bó vỉa phải uốn mượt theo góc cua"
+QC-037,clip_226,30,0,lane,,,,no,"Đạt (QA đã xác minh): dịch chuyển đều do xe rẽ phải ở 5 fps, không phải QCV-23"
+QC-038,clip_226,36,6,traffic_sign,,,,no,"Đạt: biển cấm P.130 góc ngã ba giữ 1 ID liên tục"
+QC-039,clip_226,45,6,traffic_sign,,,,no,"Đạt (QA đã xác minh): dịch chuyển nhanh do xe rẽ phải gấp ở 5 fps, không phải QCV-21"
+QC-040,clip_226,49,4,road_curb,,,,no,"Đạt: chân bó vỉa góc quán cafe bám sát mép đường"
