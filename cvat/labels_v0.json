@@ -1,0 +1,201 @@
+[
+  {
+    "name": "lane",
+    "color": "#ffd400",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "position",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "L1",
+        "values": [
+          "L1",
+          "R1",
+          "L2",
+          "R2",
+          "other"
+        ]
+      },
+      {
+        "name": "style",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "solid",
+        "values": [
+          "solid",
+          "dashed",
+          "mixed"
+        ]
+      },
+      {
+        "name": "color",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "white",
+        "values": [
+          "white",
+          "yellow",
+          "other"
+        ]
+      },
+      {
+        "name": "kind",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "single",
+        "values": [
+          "single",
+          "double"
+        ]
+      },
+      {
+        "name": "visibility",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "clear",
+        "values": [
+          "clear",
+          "faded"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "road_curb",
+    "color": "#ff7f0e",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "side",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "right",
+        "values": [
+          "left",
+          "right"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "stop_line",
+    "color": "#ffffff",
+    "type": "polyline",
+    "attributes": []
+  },
+  {
+    "name": "crosswalk",
+    "color": "#e377c2",
+    "type": "polygon",
+    "attributes": []
+  },
+  {
+    "name": "drivable",
+    "color": "#2ca02c",
+    "type": "polygon",
+    "attributes": [
+      {
+        "name": "area_type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "direct",
+        "values": [
+          "direct",
+          "alternative"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "road_arrow",
+    "color": "#17becf",
+    "type": "polygon",
+    "attributes": [
+      {
+        "name": "direction",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "straight",
+        "values": [
+          "straight",
+          "left",
+          "right",
+          "straight_left",
+          "straight_right",
+          "u_turn",
+          "other"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "road_text",
+    "color": "#bcbd22",
+    "type": "polygon",
+    "attributes": []
+  },
+  {
+    "name": "traffic_light",
+    "color": "#d62728",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "color",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "unknown",
+        "values": [
+          "red",
+          "yellow",
+          "green",
+          "off",
+          "unknown"
+        ]
+      },
+      {
+        "name": "type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "vehicle",
+        "values": [
+          "vehicle",
+          "pedestrian",
+          "beacon",
+          "countdown"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "traffic_sign",
+    "color": "#1f77b4",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "group",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "prohibitory",
+        "values": [
+          "prohibitory",
+          "mandatory",
+          "warning",
+          "information",
+          "supplementary",
+          "other"
+        ]
+      },
+      {
+        "name": "readable",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "yes",
+        "values": [
+          "yes",
+          "no"
+        ]
+      }
+    ]
+  }
+]

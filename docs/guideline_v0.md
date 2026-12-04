@@ -9,12 +9,12 @@ Dùng các lớp đã chọn cho cả hai vòng trên những clip phải nộp.
 
 | Lớp | Kiểu | Thuộc tính bắt buộc | Vì sao chọn (theo clip của nhóm) |
 |---|---|---|---|
-| traffic_light | box (track) | `color`* ∈ {red, yellow, green, off, unknown} · `light_type` ∈ {vehicle, pedestrian, countdown} | Phần tử chính ở 3/9 clip (158, 349, 092); 2 clip là ban đêm nên màu đèn dễ lệch, cần đo kappa/flicker |
-| traffic_sign | box (track) | `sign_group` ∈ {prohibitory, warning, mandatory, information, supplementary} (nhóm QCVN 41) · `readable` ∈ {yes, no} | Phần tử chính ở 4/9 clip (083, 243, 349, 092), lớp phổ biến nhất |
+| traffic_light | box (track) | `color`* ∈ {red, yellow, green, off, unknown} · `type` ∈ {vehicle, pedestrian, beacon, countdown} | Phần tử chính ở 3/9 clip (158, 349, 092); 2 clip là ban đêm nên màu đèn dễ lệch, cần đo kappa/flicker |
+| traffic_sign | box (track) | `group` ∈ {prohibitory, mandatory, warning, information, supplementary, other} (nhóm QCVN 41) · `readable`* ∈ {yes, no} | Phần tử chính ở 4/9 clip (083, 243, 349, 092), lớp phổ biến nhất |
 | road_curb | polyline (track) | `side` ∈ {left, right} | Phần tử chính ở 3/9 clip (152, 224, 226); kiểm độ lệch polyline |
-| lane (vạch làn) | polyline (track) | `line_type`* ∈ {solid, dashed, double_solid, solid_dashed} · `line_color` ∈ {white, yellow} · `visibility` ∈ {clear, faded} | Phần tử chính ở clip 086 và có ở hầu hết clip đô thị; cặp với road_curb để đo 2 lớp polyline |
+| lane (vạch làn) | polyline (track) | `position` ∈ {L1, R1, L2, R2, other} · `style`* ∈ {solid, dashed, mixed} · `kind` ∈ {single, double} · `color` ∈ {white, yellow, other} · `visibility`* ∈ {clear, faded} | Phần tử chính ở clip 086 và có ở hầu hết clip đô thị; cặp với road_curb để đo 2 lớp polyline |
 
-`*` = thuộc tính **mutable** (được đổi giữa các frame trong cùng track); còn lại cố định suốt track. Che khuất và ra khỏi khung dùng cờ `occluded` / `outside` có sẵn của CVAT, không tạo thêm thuộc tính. Dùng `unknown` / `readable=no` khi không xác định được, **không đoán**.
+`*` = thuộc tính **mutable** (được đổi giữa các frame trong cùng track); còn lại cố định suốt track. Che khuất và ra khỏi khung dùng cờ `occluded` / `outside` có sẵn của CVAT, không tạo thêm thuộc tính. Dùng `unknown` / `readable=no` / `other` khi không xác định được, **không đoán**. Tên thuộc tính khớp `cvat/labels.json` của nhóm.
 
 Bộ 4 lớp phủ đủ 9/9 clip, gồm 2 lớp box (F1 IoU ≥ 0,5, kappa thuộc tính) và 2 lớp polyline (độ lệch ≤ 5 px).
 
@@ -28,7 +28,7 @@ Bộ 4 lớp phủ đủ 9/9 clip, gồm 2 lớp box (F1 IoU ≥ 0,5, kappa thu�
    Ví dụ dương (frame …) · ví dụ âm (frame …) · nguồn Road v2.0 §… · v0
 4. **[R-TRK-04] Bắt đầu track mới:** Khi phần tử lần đầu đạt ngưỡng kích thước ở R-TRK-03, hoặc xuất hiện lại sau khi bị che > 5 frame, thì phải mở **track mới** tại đúng frame đó, với box ôm sát (lệch mép **≤ 3 px**) hoặc polyline bám mép (độ lệch **≤ 5 px**), đạt lệch frame bắt đầu **≤ 1 frame**.
    Ví dụ dương (frame …) · ví dụ âm (frame …) · nguồn Road v2.0 §… · v0
-5. **[R-LIGHT-01] Thuộc tính đổi theo thời gian:** Khi đèn đổi màu, thì thuộc tính màu của `traffic_light` phải đổi tại **frame đầu tiên** màu mới sáng rõ và **giữ ít nhất 2 frame**; không đổi theo nhấp nháy/chói đèn 1 frame; nếu ≥ 2 frame liên tiếp không nhận ra màu thì gán `unknown`. Áp dụng tương tự cho `line_type` của lane (đổi tại frame đầu tiên vạch đổi kiểu). Đạt **flicker = 0** trên mỗi track.
+5. **[R-LIGHT-01] Thuộc tính đổi theo thời gian:** Khi đèn đổi màu, thì thuộc tính màu của `traffic_light` phải đổi tại **frame đầu tiên** màu mới sáng rõ và **giữ ít nhất 2 frame**; không đổi theo nhấp nháy/chói đèn 1 frame; nếu ≥ 2 frame liên tiếp không nhận ra màu thì gán `unknown`. Áp dụng tương tự cho `style` của lane (đổi tại frame đầu tiên vạch đổi kiểu). Đạt **flicker = 0** trên mỗi track.
    Ví dụ dương (frame …) · ví dụ âm (frame …) · nguồn Road v2.0 §… · v0
 
 ## 3. Ca chưa rõ (để ngỏ, ghi vào edge_cases.csv)
