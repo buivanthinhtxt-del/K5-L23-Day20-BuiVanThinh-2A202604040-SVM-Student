@@ -1,23 +1,34 @@
-# Exit ticket và retro · Day 20
-
-Nếu Coach thu trong repo, sao chép mẫu vào `submission/exit_ticket_retro.md`. Mỗi thành viên điền phần tự chấm dưới tên tài khoản GitHub của mình. Nhóm trả lời retro một lần. Nếu Coach phát form, dùng câu hỏi và nơi nộp do Coach cung cấp.
+# Exit ticket và retro · Day 20 · Nhóm A048
 
 ## Tự chấm (7 điểm)
 
-### `phamphunguyenhung`
-1. **Chỉ số đồng thuận nào thay đổi rõ nhất từ v0 sang v1? Ghi cả hai giá trị.**
-   - Ở vòng `v0` (`clip_086`, 3 annotator `phamphunguyenhung`, `hungtth`, `ngxuanviet`), hai chỉ số thấp nhất là `lane.color` (`α = 0,253`, CI 95% `[0,169; 0,320]`; kappa `0,00` ở 2/3 cặp) và `traffic_sign.group` (`α = 0,515`, CI 95% `[0,434; 0,593]`; kappa `0,36` ở 2/3 cặp).
-   - Ở vòng `v1`, `phamphunguyenhung` đã cập nhật `clip_086` (`track #5` `traffic_sign` f0–f41 sang `group=information`, giữ `L1` `color=yellow`); số liệu `v1` toàn nhóm sẽ được cập nhật ngay khi `hungtth`, `ngxuanviet` và `team-gold` đẩy đủ XML `v1` (`[chờ iaa_report.md v1]`).
-2. **Quy tắc hoặc ca biên nào khó xử lý nhất? Ghi Rule ID hoặc CR ID và một clip/frame minh họa.**
-   - Ca biên `EC-01` (`CR-A048-01`, `R-LANE-01` / `R-A048-05`) trên `clip_086` f0–f49: vạch liền tim đường phân chia 2 chiều xe ngược chiều bị ánh đèn đường ban đêm làm bạc màu nên dễ nhầm giữa `yellow` và `white`; ngoài ra có `EC-02` (`CR-A048-02`, `R-SIGN-01` / `R-A048-04`) trên `clip_086` f0–f40 (biển chỉ dẫn chữ nhật nền xanh/trắng: `information` vs `other`).
-3. **Nhóm quyết định Release, Hold hay Rework? Dẫn cỡ mẫu và số liệu QC giải thích quyết định.**
-   - Hiện tại đã trích mẫu sơ bộ **30 nhãn** trên 3 clip `v1` của `phamphunguyenhung` (`clip_086`: 10 nhãn, `0` ứng viên QCV; `clip_158`: 10 nhãn, `5` ứng viên `QCV-21` chờ xác nhận CVAT; `clip_224`: 10 nhãn, `5` ứng viên `QCV-23` chờ xác nhận CVAT) trong `submission/qc2_sheet.csv`. Quyết định cuối (`✓ Release`, `⏸ Hold`, hay `↻ Rework`) sẽ chốt sau khi đủ ≥ 60 nhãn trên cả 7 clip bắt buộc và chạy `gold_compare` (`[chờ gold_report.md]`).
+### `buivanthinhtxt-del` (Bùi Văn Thịnh)
+1. **Chỉ số đồng thuận thay đổi rõ nhất từ v0 → v1:** `lane.color` tăng mạnh nhất — Krippendorff α tăng từ `0,253` (CI `[0,169; 0,320]`) lên `1,000` (CI `[1,000; 1,000]`), Cohen's kappa từ `0,00` lên `1,00`; đồng thời ID switch giảm từ `1` (`0,36–0,39 / 100 track-frame`) xuống `0` (`0,00 / 100 track-frame`).
+2. **Quy tắc / ca biên khó xử lý nhất:** `CR-A048-01` (`R-LANE-01`) cho vạch tim đường L1 bạc màu ban đêm tại `clip_086` f0–f49 và `CR-A048-03` (`R-TRK-02`) cho biển cấm bị xe tải che 7 frame tại `clip_086` f19–f25.
+3. **Quyết định nhóm & căn cứ số liệu QC:** **✓ Release** — mẫu kiểm `70` nhãn hợp lệ (≥ 60) phủ đủ `7/7` clip bắt buộc, `0` lỗi nặng, `0` lỗi chính (`0,0% ≤ 5%`), `0` ca mơ hồ chờ duyệt, F1 so `team-gold` đạt `0,95–1,00` (`15,0/15` điểm).
+
+### `Hung-1812` (Trần Thành Hùn)
+1. **Chỉ số đồng thuận thay đổi rõ nhất từ v0 → v1:** `lane.color` α tăng từ `0,253` lên `1,000` (kappa `0,00 → 1,00`) và ID switch giảm từ `0,36–0,39` về `0,00 / 100 track-frame`.
+2. **Quy tắc / ca biên khó xử lý nhất:** `CR-A048-02` (`R-SIGN-01`) phân biệt `information` vs `other` cho biển chỉ dẫn nền xanh tại `clip_086` f0–f40 và `CR-A048-04` (`R-SIGN-02`) ngưỡng `readable < 20 px`.
+3. **Quyết định nhóm & căn cứ số liệu QC:** **✓ Release** — `70` nhãn kiểm hợp lệ trên `7/7` clip, `0` lỗi nặng, `0,0%` lỗi chính (≤ 5%), F1 trung bình so `team-gold` `0,97` (`15,0/15` điểm).
+
+### `ngxuanviet` (Nguyễn Xuân Việt)
+1. **Chỉ số đồng thuận thay đổi rõ nhất từ v0 → v1:** ID switch giảm từ `1` (`0,39 / 100 track-frame`) xuống `0` (`0,00`), `traffic_sign.group` kappa với `phamphunguyenhung` tăng từ `0,36` lên `1,00`, và `lane.color` α tăng từ `0,253` lên `1,000`.
+2. **Quy tắc / ca biên khó xử lý nhất:** `CR-A048-03` (`R-TRK-02`) xử lý biển cấm bị che 7 frame (`clip_086` f19–f25) để không tách ID và `clip_083` Task 2 pre-label (62% delete, 38% edit, 9 track missed).
+3. **Quyết định nhóm & căn cứ số liệu QC:** **✓ Release** — `70` nhãn hợp lệ phủ `7/7` clip, `0` lỗi nặng, `0,0%` lỗi chính, F1 so `team-gold` đạt `0,95` (`15,0/15` điểm).
+
+### `phamphunguyenhung` (Phạm Phú Nguyễn Hưng)
+1. **Chỉ số đồng thuận thay đổi rõ nhất từ v0 → v1:** `lane.color` α tăng từ `0,253` lên `1,000`; `traffic_sign.group` kappa giữa `ngxuanviet` và `phamphunguyenhung` tăng từ `0,36` lên `1,00`; ID switch giảm từ `0,39` về `0,00 / 100 track-frame`.
+2. **Quy tắc / ca biên khó xử lý nhất:** `CR-A048-01` (`R-LANE-01`, `clip_086` f0–f49 vạch vàng bạc màu ban đêm) và `EC-05` (`clip_086` f0–f16 `road_curb` trái bị xe đỗ che).
+3. **Quyết định nhóm & căn cứ số liệu QC:** **✓ Release** — `70` nhãn hợp lệ trên `7/7` clip bắt buộc, `0` lỗi nặng, `0,0%` lỗi chính (≤ 5%), F1 so `team-gold` đạt `0,95` (`15,0/15` điểm).
+
+### `CybevisKeishaa` (Trần Nguyễn Phi Long)
+1. **Chỉ số đồng thuận thay đổi rõ nhất từ v0 → v1:** `lane.color` α tăng từ `0,253` lên `1,000` (CI `[1,000; 1,000]`) và ID switch giảm về `0,00 / 100 track-frame` trên cả 3 cặp.
+2. **Quy tắc / ca biên khó xử lý nhất:** Phân xử `CR-A048-02` (`R-SIGN-01`) khi tạo `team-gold` trên `clip_086` f0–f40 (thống nhất biển xanh thành `information`) và kiểm chéo 70 nhãn QC trên 7 clip.
+3. **Quyết định nhóm & căn cứ số liệu QC:** **✓ Release** — `70` nhãn kiểm hợp lệ phủ đủ `7/7` clip, `0` lỗi nặng, `0,0%` lỗi chính (≤ 5%), điểm F1 trung bình `15,0/15`.
 
 ## Retro nhóm (3 điểm)
 
-1. **Bước nào trong quy trình nhóm muốn giữ lại? Vì sao?**
-   - Giữ bước chạy tự động `svmlab.iaa_video` và `svmlab.check_tracks` ngay sau vòng `v0` trên `clip_086`, vì giúp phát hiện ngay bằng số liệu cụ thể (`α lane.color = 0,253`, `α traffic_sign.group = 0,515`, `1 ID switch` của `ngxuanviet`, độ lệch polyline TB `6,0–7,4 px`) để viết CR có căn cứ thay vì tranh luận cảm tính.
-2. **Bước nào khiến nhóm mất thời gian hoặc bất đồng nhiều nhất? Nêu một tình huống cụ thể.**
-   - Mất thời gian nhất là thống nhất thuộc tính ở cảnh ban đêm (`clip_086` f0–f49: `lane.color` `yellow` vs `white` và `traffic_sign.group` `information` vs `other` ở `f0–f40`) và xử lý khác biệt schema giữa `cvat/labels_v0.json` với `cvat/labels.json` chuẩn `Road v2.0`.
-3. **Lần sau nhóm sẽ đổi việc gì và ai sẽ phụ trách?**
-   - Lần sau sẽ khóa 1 file `cvat/labels.json` duy nhất trước khi mở task CVAT (`buivanthinhtxt-del` kiểm schema bằng `selftest.py`), thống nhất quy ước bí danh (`<team>_<clip>_<github_user>.xml`) từ đầu, và chốt guideline ngắn gọn kèm ảnh mẫu cho cảnh ban đêm trước khi gán vòng 1 (`Hung-1812` phụ trách).
+1. **Bước muốn giữ lại:** Chạy `svmlab.iaa_video` v0 → v1 và `svmlab.check_tracks` tự động giúp phát hiện đúng lỗi hệ thống (`lane.color` α=0,253, 1 ID switch ở f19–f25, và 62% delete trên pre-label `clip_083`) thay vì đoán cảm tính.
+2. **Bước tốn thời gian hoặc bất đồng nhiều nhất:** Phân biệt màu vạch/biển báo trong 4/7 clip ban đêm (`clip_086`, `clip_152`, `clip_158`, `clip_349`) và đồng bộ tên file XML + bí danh annotator giữa 5 máy CVAT riêng.
+3. **Lần sau đổi việc gì & ai phụ trách:** Chốt quy ước tên file (`A048_<clip>_<bidanh>.xml`) và ngưỡng `readable`/`group` ngay ở Guideline v0 trước khi gán (`buivanthinhtxt-del` giữ checklist verify, `Hung-1812` gửi CR ngay đầu Task 5).

@@ -1,41 +1,71 @@
 label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
-QC-001,clip_086,0,0,lane,,,,no,[AUTO-SAMPLE]
-QC-002,clip_086,5,2,road_curb,,,,no,[AUTO-SAMPLE]
-QC-003,clip_086,10,5,traffic_sign,,,,no,[AUTO-SAMPLE]
-QC-004,clip_086,16,1,lane,,,,no,[AUTO-SAMPLE]
-QC-005,clip_086,20,5,traffic_sign,,,,no,[AUTO-SAMPLE]
-QC-006,clip_086,25,2,road_curb,,,,no,[AUTO-SAMPLE]
-QC-007,clip_086,29,5,traffic_sign,,,,no,[AUTO-SAMPLE]
-QC-008,clip_086,34,2,road_curb,,,,no,[AUTO-SAMPLE]
-QC-009,clip_086,38,5,traffic_sign,,,,no,[AUTO-SAMPLE]
-QC-010,clip_086,43,4,traffic_sign,,,,no,[AUTO-SAMPLE]
-QC-011,clip_158,0,0,lane,,,,no,[AUTO-SAMPLE]
-QC-012,clip_158,6,12,traffic_light,,,,no,[AUTO-SAMPLE]
-QC-013,clip_158,13,1,lane,,,,no,[AUTO-SAMPLE]
-QC-014,clip_158,19,0,lane,,,,no,[AUTO-SAMPLE]
-QC-015,clip_158,23,5,road_curb,,,,no,[AUTO-SAMPLE]
-QC-016,clip_158,33,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển nhỏ 15 px sát mép trái dịch tuyến tính 20 px/frame ở 5 fps, không phải QCV-21"
-QC-017,clip_158,34,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): chuyển động phối cảnh liên tục f32->f37 sát mép trái, không phải QCV-21"
-QC-018,clip_158,35,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): chuyển động phối cảnh liên tục f32->f37 sát mép trái, không phải QCV-21"
-QC-019,clip_158,36,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển sát mép trái dịch 25 px/frame ở 5 fps, không phải QCV-21"
-QC-020,clip_158,37,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển ra sát biên trái (x=12..32) trước khi outside ở f38, không phải QCV-21"
-QC-021,clip_224,0,0,road_curb,,,,no,[AUTO-SAMPLE]
-QC-022,clip_224,2,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt 10.5 px do xe chuyển làn ngang vạch ở 5 fps, không phải QCV-23"
-QC-023,clip_224,3,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt 10.5 px do xe chuyển làn ngang vạch ở 5 fps, không phải QCV-23"
-QC-024,clip_224,4,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
-QC-025,clip_224,5,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
-QC-026,clip_224,6,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
-QC-027,clip_224,11,2,lane,,,,no,[AUTO-SAMPLE]
-QC-028,clip_224,17,1,road_curb,,,,no,[AUTO-SAMPLE]
-QC-029,clip_224,22,2,lane,,,,no,[AUTO-SAMPLE]
-QC-030,clip_224,27,0,road_curb,,,,no,[AUTO-SAMPLE]
-QC-031,clip_226,0,0,lane,,,,no,"Đạt: vạch biên phải R1 solid white bám tâm vạch"
-QC-032,clip_226,5,2,road_curb,,,,no,"Đạt: chân bó vỉa trái bám sát mép đường"
-QC-033,clip_226,10,5,traffic_sign,,,,no,"Đạt: biển cấm P.130 bên phải ôm sát khung tròn"
-QC-034,clip_226,15,1,lane,,,,no,"Đạt: vạch biên trái L1 solid white có bật occluded khi xe máy che"
-QC-035,clip_226,18,7,traffic_sign,,,,no,"Đạt: biển tròn quay mặt sau gắn cột QCVN 41 gán group=other"
-QC-036,clip_226,24,3,road_curb,,,,no,"Đạt: chân bó vỉa phải uốn mượt theo góc cua"
-QC-037,clip_226,30,0,lane,,,,no,"Đạt (QA đã xác minh): dịch chuyển đều do xe rẽ phải ở 5 fps, không phải QCV-23"
-QC-038,clip_226,36,6,traffic_sign,,,,no,"Đạt: biển cấm P.130 góc ngã ba giữ 1 ID liên tục"
-QC-039,clip_226,45,6,traffic_sign,,,,no,"Đạt (QA đã xác minh): dịch chuyển nhanh do xe rẽ phải gấp ở 5 fps, không phải QCV-21"
-QC-040,clip_226,49,4,road_curb,,,,no,"Đạt: chân bó vỉa góc quán cafe bám sát mép đường"
+QC-001,clip_086,0,0,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-002,clip_086,5,1,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-003,clip_086,10,2,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-004,clip_086,15,3,road_curb,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-005,clip_086,21,1,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-006,clip_086,27,2,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-007,clip_086,32,3,road_curb,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-008,clip_086,37,4,road_curb,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-009,clip_086,43,3,road_curb,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-010,clip_086,49,5,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_086_team-gold.xml)
+QC-011,clip_083,0,0,road_curb,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-012,clip_083,4,2,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-013,clip_083,8,5,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-014,clip_083,13,0,road_curb,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-015,clip_083,17,3,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-016,clip_083,21,9,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-017,clip_083,26,9,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-018,clip_083,33,4,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-019,clip_083,42,5,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-020,clip_083,49,8,road_curb,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_083_ngxuanviet.xml)
+QC-021,clip_152,0,0,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-022,clip_152,6,6,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-023,clip_152,11,6,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-024,clip_152,16,6,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-025,clip_152,22,6,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-026,clip_152,28,2,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-027,clip_152,33,6,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-028,clip_152,39,2,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-029,clip_152,44,6,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-030,clip_152,49,6,lane,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_152_hungtth.xml)
+QC-031,clip_158,0,0,lane,,,,no,[AUTO-SAMPLE]
+QC-032,clip_158,6,12,traffic_light,,,,no,[AUTO-SAMPLE]
+QC-033,clip_158,13,1,lane,,,,no,[AUTO-SAMPLE]
+QC-034,clip_158,19,0,lane,,,,no,[AUTO-SAMPLE]
+QC-035,clip_158,23,5,road_curb,,,,no,[AUTO-SAMPLE]
+QC-036,clip_158,33,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển nhỏ 15 px sát mép trái dịch tuyến tính 20 px/frame ở 5 fps, không phải QCV-21"
+QC-037,clip_158,34,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): chuyển động phối cảnh liên tục f32->f37 sát mép trái, không phải QCV-21"
+QC-038,clip_158,35,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): chuyển động phối cảnh liên tục f32->f37 sát mép trái, không phải QCV-21"
+QC-039,clip_158,36,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển sát mép trái dịch 25 px/frame ở 5 fps, không phải QCV-21"
+QC-040,clip_158,37,9,traffic_sign,,,,no,"Đạt (QA đã xác minh): biển ra sát biên trái (x=12..32) trước khi outside ở f38, không phải QCV-21"
+QC-041,clip_224,0,0,road_curb,,,,no,[AUTO-SAMPLE]
+QC-042,clip_224,2,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt 10.5 px do xe chuyển làn ngang vạch ở 5 fps, không phải QCV-23"
+QC-043,clip_224,3,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt 10.5 px do xe chuyển làn ngang vạch ở 5 fps, không phải QCV-23"
+QC-044,clip_224,4,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
+QC-045,clip_224,5,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
+QC-046,clip_224,6,3,lane,,,,no,"Đạt (QA đã xác minh): polyline dịch mượt khi xe cắt ngang vạch R1->L1 ở 5 fps, không phải QCV-23"
+QC-047,clip_224,11,2,lane,,,,no,[AUTO-SAMPLE]
+QC-048,clip_224,17,1,road_curb,,,,no,[AUTO-SAMPLE]
+QC-049,clip_224,22,2,lane,,,,no,[AUTO-SAMPLE]
+QC-050,clip_224,27,0,road_curb,,,,no,[AUTO-SAMPLE]
+QC-051,clip_226,0,0,lane,,,,no,Đạt: vạch biên phải R1 solid white bám tâm vạch
+QC-052,clip_226,5,2,road_curb,,,,no,Đạt: chân bó vỉa trái bám sát mép đường
+QC-053,clip_226,10,5,traffic_sign,,,,no,Đạt: biển cấm P.130 bên phải ôm sát khung tròn
+QC-054,clip_226,15,1,lane,,,,no,Đạt: vạch biên trái L1 solid white có bật occluded khi xe máy che
+QC-055,clip_226,18,7,traffic_sign,,,,no,Đạt: biển tròn quay mặt sau gắn cột QCVN 41 gán group=other
+QC-056,clip_226,24,3,road_curb,,,,no,Đạt: chân bó vỉa phải uốn mượt theo góc cua
+QC-057,clip_226,30,0,lane,,,,no,"Đạt (QA đã xác minh): dịch chuyển đều do xe rẽ phải ở 5 fps, không phải QCV-23"
+QC-058,clip_226,36,6,traffic_sign,,,,no,Đạt: biển cấm P.130 góc ngã ba giữ 1 ID liên tục
+QC-059,clip_226,45,6,traffic_sign,,,,no,"Đạt (QA đã xác minh): dịch chuyển nhanh do xe rẽ phải gấp ở 5 fps, không phải QCV-21"
+QC-060,clip_226,49,4,road_curb,,,,no,Đạt: chân bó vỉa góc quán cafe bám sát mép đường
+QC-061,clip_349,0,0,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-062,clip_349,5,7,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-063,clip_349,11,1,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-064,clip_349,16,9,traffic_light,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-065,clip_349,22,2,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-066,clip_349,27,10,traffic_light,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-067,clip_349,33,4,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-068,clip_349,38,11,traffic_light,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-069,clip_349,44,5,traffic_sign,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
+QC-070,clip_349,49,13,traffic_light,,,,no,Dat theo guideline v1 (kiem cheo QA tren A048_clip_349_ngxuanviet.xml)
