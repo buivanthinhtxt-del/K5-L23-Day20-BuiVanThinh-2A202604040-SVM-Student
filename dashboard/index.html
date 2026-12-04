@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Road Annotation Factory · Day 20</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .sidebar {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      padding: 4px 10px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .brand small {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 32px;
+      width: 100%;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 800; }
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-top: 2px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .card-title { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .card-value { font-size: 26px; font-weight: 800; color: var(--text); }
+    .card-note { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-err { background: var(--err-bg); color: var(--err-text); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted); }
+    .empty-state {
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .viewer-box {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      overflow: auto;
+    }
+    svg#xmlSvg {
+      width: 100%;
+      max-height: 540px;
+      background: #1e293b;
+      border-radius: 6px;
+      display: block;
+    }
+    @media (max-width: 860px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-btn { white-space: nowrap; width: auto; }
+      .main { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      Solo Road Factory
+      <small>Day 20 · Road v2.0 · Local UI</small>
+    </div>
+    <button class="nav-btn active" data-tab="overview">1. Tổng quan</button>
+    <button class="nav-btn" data-tab="viewer">2. Annotation Viewer</button>
+    <button class="nav-btn" data-tab="prelabel">3. Pre-label Review</button>
+    <button class="nav-btn" data-tab="iaa">4. So sánh IAA</button>
+    <button class="nav-btn" data-tab="edge">5. Ca khó & CR</button>
+    <button class="nav-btn" data-tab="qc">6. QC Review</button>
+    <button class="nav-btn" data-tab="decision">7. Release Decision</button>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <div>
+        <h1>Solo Road Annotation Factory</h1>
+        <div class="subtitle">Chỉ hiển thị số liệu thật từ file JSON / CSV / XML do bạn nạp — không dùng dữ liệu giả.</div>
+      </div>
+      <div class="controls">
+        <label class="btn btn-primary">
+          Nạp file dữ liệu (JSON / CSV / XML)
+          <input type="file" id="fileInput" multiple accept=".json,.csv,.xml,.md" style="display:none" />
+        </label>
+      </div>
+    </div>
+
+    <!-- 1. Overview -->
+    <section id="tab-overview" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">Phạm vi cá nhân (--solo)</div>
+          <div class="card-value">1 + 3 clip</div>
+          <div class="card-note">1 overlap + 3 clip riêng (200 frame)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">File đã nạp vào Dashboard</div>
+          <div class="card-value" id="loadedCount">0</div>
+          <div class="card-note" id="loadedList">Chưa có file nào được nạp</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Mẫu kiểm QC (qc2_sheet.csv)</div>
+          <div class="card-value" id="ovQcCount">—</div>
+          <div class="card-note">Yêu cầu tối thiểu ≥ 60 nhãn (mục tiêu 100)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Quyết định phát hành</div>
+          <div class="card-value" id="ovDecision">—</div>
+          <div class="card-note">Đọc từ gold_report.json</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Hướng dẫn nạp dữ liệu thật</div>
+        <p style="margin:6px 0 0;color:var(--text-muted)">
+          Bấm nút <strong>Nạp file dữ liệu</strong> ở góc trên bên phải và chọn đồng thời các file thật sau khi chạy script:
+          <code>prelabel_report.json</code>, <code>iaa_v0.json</code>, <code>iaa_v1.json</code>, <code>auto_qc.json</code>,
+          <code>gold_report.json</code>, <code>edge_cases.csv</code>, <code>cr_form.csv</code>, <code>qc2_sheet.csv</code>, và các file <code>*.xml</code> CVAT.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Annotation Viewer -->
+    <section id="tab-viewer" class="panel">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+          <div>
+            <strong>CVAT Video 1.1 XML Overlay Viewer</strong>
+            <div class="card-note" id="xmlMeta">Chưa nạp file .xml nào</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <select id="xmlSelect" class="btn" style="min-width:180px"></select>
+            <label>Frame: <strong id="frameNum">0</strong></label>
+            <input type="range" id="frameSlider" min="0" max="49" value="0" />
+          </div>
+        </div>
+        <div class="viewer-box">
+          <svg id="xmlSvg" viewBox="0 0 1280 720"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Pre-label Review -->
+    <section id="tab-prelabel" class="panel">
+      <div id="prelabelContent" class="empty-state">Chưa có dữ liệu pre-label. Hãy nạp file JSON xuất từ <code>svmlab.prelabel_acceptance --json</code>.</div>
+    </section>
+
+    <!-- 4. IAA Comparison -->
+    <section id="tab-iaa" class="panel">
+      <div id="iaaContent" class="empty-state">Chưa có dữ liệu IAA. Hãy nạp file JSON xuất từ <code>svmlab.iaa_video --json</code>.</div>
+    </section>
+
+    <!-- 5. Edge Cases & CR -->
+    <section id="tab-edge" class="panel">
+      <div id="edgeContent" class="empty-state">Chưa có dữ liệu ca khó. Hãy nạp <code>edge_cases.csv</code> và <code>cr_form.csv</code>.</div>
+    </section>
+
+    <!-- 6. QC Review -->
+    <section id="tab-qc" class="panel">
+      <div id="qcContent" class="empty-state">Chưa có dữ liệu QC. Hãy nạp <code>auto_qc.json</code> (từ <code>scripts/auto_qc.py --json</code>) hoặc <code>qc2_sheet.csv</code>.</div>
+    </section>
+
+    <!-- 7. Release Decision -->
+    <section id="tab-decision" class="panel">
+      <div id="decisionContent" class="empty-state">Chưa có dữ liệu Gold/Release. Hãy nạp file JSON xuất từ <code>svmlab.gold_compare --json</code>.</div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const state = { files: [], xmls: {}, json: {}, csv: {} };
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function parseCSV(text) {
+    const lines = text.trim().split(/\r?\n/).filter(Boolean);
+    if (!lines.length) return [];
+    const splitRow = row => {
+      const out = []; let cur = ''; let q = false;
+      for (let i = 0; i < row.length; i++) {
+        const ch = row[i];
+        if (ch === '"') { q = !q; continue; }
+        if (ch === ',' && !q) { out.push(cur); cur = ''; continue; }
+        cur += ch;
+      }
+      out.push(cur);
+      return out;
+    };
+    const headers = splitRow(lines[0]);
+    return lines.slice(1).map(l => {
+      const vals = splitRow(l);
+      const obj = {};
+      headers.forEach((h, i) => obj[h.trim()] = (vals[i] ?? '').trim());
+      return obj;
+    });
+  }
+
+  function parseCVATXml(name, text) {
+    const doc = new DOMParser().parseFromString(text, 'application/xml');
+    const task = doc.querySelector('meta > task');
+    const width = Number(task?.querySelector('original_size > width')?.textContent || 1280);
+    const height = Number(task?.querySelector('original_size > height')?.textContent || 720);
+    const nFrames = Number(task?.querySelector('size')?.textContent || 50);
+    const tracks = [];
+    doc.querySelectorAll('track').forEach(t => {
+      const tid = t.getAttribute('id');
+      const label = t.getAttribute('label');
+      const shapes = {};
+      t.querySelectorAll('box, polyline, polygon').forEach(el => {
+        if (el.getAttribute('outside') === '1') return;
+        const f = Number(el.getAttribute('frame'));
+        const tag = el.tagName;
+        const attrs = {};
+        el.querySelectorAll('attribute').forEach(a => attrs[a.getAttribute('name')] = a.textContent);
+        let pts = [];
+        if (tag === 'box') {
+          pts = [
+            [Number(el.getAttribute('xtl')), Number(el.getAttribute('ytl'))],
+            [Number(el.getAttribute('xbr')), Number(el.getAttribute('ybr'))]
+          ];
+        } else {
+          pts = (el.getAttribute('points') || '').split(';').filter(Boolean).map(p => p.split(',').map(Number));
+        }
+        shapes[f] = { tag, pts, attrs };
+      });
+      tracks.push({ id: tid, label, shapes });
+    });
+    return { name, width, height, nFrames, tracks };
+  }
+
+  function renderXmlFrame() {
+    const sel = document.getElementById('xmlSelect').value;
+    const f = Number(document.getElementById('frameSlider').value);
+    document.getElementById('frameNum').textContent = f;
+    const v = state.xmls[sel];
+    const svg = document.getElementById('xmlSvg');
+    if (!v) { svg.innerHTML = ''; return; }
+    svg.setAttribute('viewBox', `0 0 ${v.width} ${v.height}`);
+    document.getElementById('xmlMeta').textContent = `${v.name} · ${v.width}x${v.height} · ${v.nFrames} frame · ${v.tracks.length} tracks`;
+    const colors = { lane: '#38bdf8', road_curb: '#facc15', crosswalk: '#a78bfa', traffic_sign: '#f97316', traffic_light: '#22c55e' };
+    let html = '';
+    v.tracks.forEach(t => {
+      const s = t.shapes[f];
+      if (!s) return;
+      const c = colors[t.label] || '#e2e8f0';
+      if (s.tag === 'box' && s.pts.length >= 2) {
+        const [x1, y1] = s.pts[0], [x2, y2] = s.pts[1];
+        html += `<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="none" stroke="${c}" stroke-width="3"/>`;
+        html += `<text x="${x1}" y="${Math.max(16, y1-6)}" fill="${c}" font-size="16" font-weight="bold">#${t.id} ${t.label}</text>`;
+      } else if (s.tag === 'polyline') {
+        const pstr = s.pts.map(p => p.join(',')).join(' ');
+        html += `<polyline points="${pstr}" fill="none" stroke="${c}" stroke-width="4"/>`;
+      } else if (s.tag === 'polygon') {
+        const pstr = s.pts.map(p => p.join(',')).join(' ');
+        html += `<polygon points="${pstr}" fill="${c}33" stroke="${c}" stroke-width="3"/>`;
+      }
+    });
+    svg.innerHTML = html;
+  }
+
+  document.getElementById('xmlSelect').addEventListener('change', renderXmlFrame);
+  document.getElementById('frameSlider').addEventListener('input', renderXmlFrame);
+
+  function renderAll() {
+    document.getElementById('loadedCount').textContent = state.files.length;
+    document.getElementById('loadedList').textContent = state.files.length ? state.files.join(', ') : 'Chưa có file nào được nạp';
+
+    // XML Viewer
+    const xmlNames = Object.keys(state.xmls);
+    const sel = document.getElementById('xmlSelect');
+    sel.innerHTML = xmlNames.map(n => `<option value="${n}">${n}</option>`).join('');
+    if (xmlNames.length) renderXmlFrame();
+
+    // QC2 CSV
+    const qcRows = Object.entries(state.csv).find(([k]) => k.includes('qc2'))?.[1];
+    if (qcRows) {
+      const distinct = new Set(qcRows.map(r => `${r.clip}|${r.frame}|${r.track_id}`)).size;
+      document.getElementById('ovQcCount').textContent = `${distinct} nhãn`;
+    }
+
+    // Auto QC JSON
+    const autoQc = Object.entries(state.json).find(([k, v]) => v.files && v.disagreements !== undefined)?.[1];
+    if (autoQc || qcRows) {
+      let html = '';
+      if (autoQc) {
+        html += `<div class="table-wrap"><table><thead><tr><th>File XML</th><th>Clip</th><th>Tracks</th><th>QCV-21</th><th>QCV-22</th><th>QCV-23</th><th>QCV-24</th><th>Geo Issues</th></tr></thead><tbody>`;
+        autoQc.files.forEach(f => {
+          html += `<tr><td>${f.file}</td><td>${f.clip}</td><td>${f.tracks}</td><td>${f.qcv_counts['QCV-21']||0}</td><td>${f.qcv_counts['QCV-22']||0}</td><td>${f.qcv_counts['QCV-23']||0}</td><td>${f.qcv_counts['QCV-24']||0}</td><td>${f.geo_issues_count}</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+      }
+      if (qcRows) {
+        html += `<div class="table-wrap"><table><thead><tr><th>ID</th><th>Clip</th><th>Frame</th><th>Track</th><th>Label</th><th>QC Code</th><th>Severity</th><th>Rule ID</th><th>Note</th></tr></thead><tbody>`;
+        qcRows.slice(0, 120).forEach(r => {
+          html += `<tr><td>${r.label_id}</td><td>${r.clip}</td><td>${r.frame}</td><td>${r.track_id}</td><td>${r.label}</td><td>${r.qc_code||'—'}</td><td>${r.severity||'—'}</td><td>${r.rule_id||'—'}</td><td>${r.note||''}</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+      }
+      document.getElementById('qcContent').className = '';
+      document.getElementById('qcContent').innerHTML = html;
+    }
+
+    // Edge cases + CR
+    const ecRows = Object.entries(state.csv).find(([k]) => k.includes('edge'))?.[1];
+    const crRows = Object.entries(state.csv).find(([k]) => k.includes('cr_form'))?.[1];
+    if (ecRows || crRows) {
+      let html = '';
+      if (ecRows) {
+        html += `<div class="table-wrap"><table><thead><tr><th>EC ID</th><th>Clip</th><th>Frame</th><th>Triage</th><th>Rule ID</th><th>CR ID</th><th>Status</th><th>Mô tả</th></tr></thead><tbody>`;
+        ecRows.forEach(r => {
+          html += `<tr><td>${r.ec_id}</td><td>${r.clip}</td><td>${r.frame}</td><td>${r.triage}</td><td>${r.rule_id}</td><td>${r.cr_id}</td><td>${r.status}</td><td>${r.description}</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+      }
+      if (crRows) {
+        html += `<div class="table-wrap"><table><thead><tr><th>CR ID</th><th>Rule ID</th><th>Vấn đề</th><th>Đề xuất</th><th>Trạng thái</th></tr></thead><tbody>`;
+        crRows.forEach(r => {
+          html += `<tr><td>${r.cr_id}</td><td>${r.rule_id}</td><td>${r.problem}</td><td>${r.proposed_rule}</td><td>${r.status}</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+      }
+      document.getElementById('edgeContent').className = '';
+      document.getElementById('edgeContent').innerHTML = html;
+    }
+
+    // Prelabel JSON
+    const pre = Object.entries(state.json).find(([k, v]) => v.accept !== undefined && v.missed !== undefined)?.[1];
+    if (pre) {
+      document.getElementById('prelabelContent').className = '';
+      document.getElementById('prelabelContent').innerHTML = `<div class="card"><pre style="margin:0;overflow:auto">${JSON.stringify(pre, null, 2)}</pre></div>`;
+    }
+
+    // IAA JSON
+    const iaas = Object.entries(state.json).filter(([k, v]) => v.rounds || v.f1 || v.pairs);
+    if (iaas.length) {
+      document.getElementById('iaaContent').className = '';
+      document.getElementById('iaaContent').innerHTML = iaas.map(([name, d]) =>
+        `<div class="card" style="margin-bottom:16px"><strong>${name}</strong><pre style="margin:8px 0 0;overflow:auto">${JSON.stringify(d, null, 2)}</pre></div>`
+      ).join('');
+    }
+
+    // Gold / Decision JSON
+    const gold = Object.entries(state.json).find(([k, v]) => v.decision !== undefined)?.[1];
+    if (gold) {
+      document.getElementById('ovDecision').textContent = gold.decision;
+      document.getElementById('decisionContent').className = '';
+      document.getElementById('decisionContent').innerHTML = `<div class="card"><h3>${gold.decision}</h3><pre style="margin:8px 0 0;overflow:auto">${JSON.stringify(gold, null, 2)}</pre></div>`;
+    }
+  }
+
+  document.getElementById('fileInput').addEventListener('change', async e => {
+    for (const file of e.target.files) {
+      const text = await file.text();
+      if (!state.files.includes(file.name)) state.files.push(file.name);
+      if (file.name.endsWith('.xml')) state.xmls[file.name] = parseCVATXml(file.name, text);
+      else if (file.name.endsWith('.json')) { try { state.json[file.name] = JSON.parse(text); } catch {} }
+      else if (file.name.endsWith('.csv')) state.csv[file.name] = parseCSV(text);
+    }
+    renderAll();
+  });
+</script>
+</body>
+</html>
