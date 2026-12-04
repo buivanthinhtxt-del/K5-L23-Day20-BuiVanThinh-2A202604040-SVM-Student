@@ -1,1 +1,31 @@
 label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+QC-001,clip_086,0,0,lane,,,,no,[AUTO-SAMPLE]
+QC-002,clip_086,5,2,road_curb,,,,no,[AUTO-SAMPLE]
+QC-003,clip_086,10,5,traffic_sign,,,,no,[AUTO-SAMPLE]
+QC-004,clip_086,16,1,lane,,,,no,[AUTO-SAMPLE]
+QC-005,clip_086,20,5,traffic_sign,,,,no,[AUTO-SAMPLE]
+QC-006,clip_086,25,2,road_curb,,,,no,[AUTO-SAMPLE]
+QC-007,clip_086,29,5,traffic_sign,,,,no,[AUTO-SAMPLE]
+QC-008,clip_086,34,2,road_curb,,,,no,[AUTO-SAMPLE]
+QC-009,clip_086,38,5,traffic_sign,,,,no,[AUTO-SAMPLE]
+QC-010,clip_086,43,4,traffic_sign,,,,no,[AUTO-SAMPLE]
+QC-011,clip_158,0,0,lane,,,,no,[AUTO-SAMPLE]
+QC-012,clip_158,6,12,traffic_light,,,,no,[AUTO-SAMPLE]
+QC-013,clip_158,13,1,lane,,,,no,[AUTO-SAMPLE]
+QC-014,clip_158,19,0,lane,,,,no,[AUTO-SAMPLE]
+QC-015,clip_158,23,5,road_curb,,,,no,[AUTO-SAMPLE]
+QC-016,clip_158,33,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 20 px (IoU < 0,1) từ f32 sang f33: nghi gộp hai vật thể một ID"
+QC-017,clip_158,34,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 20 px (IoU < 0,1) từ f33 sang f34: nghi gộp hai vật thể một ID"
+QC-018,clip_158,35,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 20 px (IoU < 0,1) từ f34 sang f35: nghi gộp hai vật thể một ID"
+QC-019,clip_158,36,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 26 px (IoU < 0,1) từ f35 sang f36: nghi gộp hai vật thể một ID"
+QC-020,clip_158,37,9,traffic_sign,QCV-21,chính,R-TRK-01,no,"[AUTO-CANDIDATE - CAN XAC NHAN CVAT] hộp nhảy 38 px (IoU < 0,1) từ f36 sang f37: nghi gộp hai vật thể một ID"
+QC-021,clip_224,0,0,road_curb,,,,no,[AUTO-SAMPLE]
+QC-022,clip_224,2,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 10.5 px từ f1 sang f2 (ngưỡng 10 px)
+QC-023,clip_224,3,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 10.5 px từ f2 sang f3 (ngưỡng 10 px)
+QC-024,clip_224,4,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 18.9 px từ f3 sang f4 (ngưỡng 10 px)
+QC-025,clip_224,5,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 18.6 px từ f4 sang f5 (ngưỡng 10 px)
+QC-026,clip_224,6,3,lane,QCV-23,nhẹ,R-TRK-04,no,[AUTO-CANDIDATE - CAN XAC NHAN CVAT] polyline nhảy 20.2 px từ f5 sang f6 (ngưỡng 10 px)
+QC-027,clip_224,11,2,lane,,,,no,[AUTO-SAMPLE]
+QC-028,clip_224,17,1,road_curb,,,,no,[AUTO-SAMPLE]
+QC-029,clip_224,22,2,lane,,,,no,[AUTO-SAMPLE]
+QC-030,clip_224,27,0,road_curb,,,,no,[AUTO-SAMPLE]
