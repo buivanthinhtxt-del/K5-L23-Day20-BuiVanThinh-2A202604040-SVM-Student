@@ -19,7 +19,7 @@ Nếu lớp yêu cầu đối chiếu MSSV, điền thông tin đó qua kênh n�
 
 - **Folder chung:** https://drive.google.com/drive/folders/1ltmCDMNX0VhbzyuACSMQlB1Q_voE3AL7
 - **Master V2 (`A048_MASTER_PRELABEL_V2.zip`, 128.99 MB — đủ 7 clip + `cvat/labels.json` + reports):** https://drive.google.com/file/d/1LgbJWrbHSEE6dS8mvofIGjmWkx3MDj00/view?usp=drivesdk
-- *Lưu ý nguồn:* Video `.mp4` & pre-label V2 được tự chuẩn bị từ YouTube CC BY 3.0 (không phải gói 668 của Coach). Nếu Coach đã cấp link pool `.mp4` & XML pre-label gốc, ưu tiên dùng file gốc của Coach cho `clip_086` và Task 2. Các file V1 trước đó đã `SUPERSEDED`.
+- *Lưu ý nguồn:* Nhóm tự cắt 7 clip từ `submission/clip_metadata.csv` và tự chạy AI pre-label V2 (`submission/prelabel/*_prelabel.xml`) làm baseline chính thức cho Task 2 (`prelabel_acceptance`) và import CVAT. Các file V1 trước đó đã `SUPERSEDED`.
 
 | Thành viên | Gói ZIP V2 riêng | Clip trong gói | Link Google Drive |
 |---|---|---|---|
