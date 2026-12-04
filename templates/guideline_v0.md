@@ -4,8 +4,6 @@
 
 ## 1. Lớp cốt lõi (4–5 lớp) và lý do
 
-Dùng các lớp đã chọn cho cả hai vòng trên những clip phải nộp.
-
 | Lớp | Kiểu | Thuộc tính bắt buộc | Vì sao chọn (theo clip của nhóm) |
 |---|---|---|---|
 | … | … | … | … |
